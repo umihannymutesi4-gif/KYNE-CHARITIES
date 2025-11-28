@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kyne Charities — Connecting Hearts, Sharing Hope</title>
+<style>
+  :root{
+    --primary-red:#E85A70;    /* warmth / charity */
+    --teal:#2AB7B1;           /* trust */
+    --gold:#F6C344;           /* generosity */
+    --green:#1B3C34;          /* stability */
+    --cream:#FFF8F0;          /* background */
+    --muted:#6b6b6b;
+    --card:#ffffff;
+    --shadow: 0 10px 30px rgba(27,60,52,0.06);
+  }
+
+  /* Base reset */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,var(--cream),#fff);
+    color:#222;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+  }
+
+  /* Header */
+  header{
+    position:fixed;top:0;left:0;right:0;height:74px;
+    background:linear-gradient(90deg,var(--primary-red),var(--teal));
+    display:flex;align-items:center;z-index:1000;padding:0 1rem;
+    box-shadow:0 6px 20px rgba(27,60,52,0.12);
+  }
+  .nav { max-width:1200px;margin:auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px }
+  .brand {display:flex;align-items:center;gap:12px;color:white;text-decoration:none}
+  .logo-box{width:52px;height:52px;border-radius:12px;background:linear-gradient(90deg,var(--gold),var(--primary-red));display:grid;place-items:center;font-size:1.1rem;color:white;font-weight:800}
+  .brand h1{font-size:1.05rem;line-height:1;color:white;margin:0}
+  nav ul{list-style:none;display:flex;gap:10px;align-items:center}
+  nav a{color:white;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:700;opacity:0.95;transition:all .18s}
+  nav a:hover, nav a.active{background:rgba(255,255,255,0.15);transform:translateY(-2px)}
+
+  /* main layout */
+  main{margin-top:92px;max-width:1200px;margin-left:auto;margin-right:auto;padding:1.25rem}
+  section{margin-bottom:3rem}
+
+  /* HERO - keep the children laughing hero image you liked */
+  .hero{
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.22) 100%),
+      url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1400') center/cover no-repeat;
+    min-height:56vh;border-radius:16px;padding:2.4rem;display:flex;align-items:center;justify-content:center;
+    color:white;position:relative;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .hero-card{background:rgba(255,255,255,0.03);backdrop-filter:blur(2px);padding:2rem;border-radius:12px;max-width:960px;text-align:center}
+  .hero h2{font-size:2.6rem;line-height:1.05;margin-bottom:.6rem;text-shadow:0 6px 30px rgba(0,0,0,0.35)}
+  .hero p{max-width:760px;margin:auto;font-size:1.05rem;opacity:0.95}
+  .actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+  .btn{display:inline-block;padding:.9rem 1.4rem;border-radius:999px;border:none;cursor:pointer;font-weight:800}
+  .btn-primary{background:var(--gold);color:var(--green)}
+  .btn-outline{background:transparent;border:2px solid rgba(255,255,255,0.16);color:white}
+
+  .info-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.05rem}
+  .stat{background:rgba(255,255,255,0.04);padding:12px;border-radius:10px;text-align:center}
+  .stat strong{display:block;font-size:1.05rem;color:white}
+  .stat span{font-size:.85rem;color:rgba(255,255,255,0.95)}
+
+  /* content cards */
+  .card{background:var(--card);padding:1.25rem;border-radius:12px;box-shadow:var(--shadow)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .muted{color:var(--muted)}
+
+  /* Guidelines page layout inspired by poster (no image) */
+  .guidelines-hero{display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+  .guidelines-left{flex:1;min-width:280px}
+  .guidelines-right{width:380px;min-width:260px}
+
+  /* big label style like poster "We accept the following NEW OR PRELOVED" */
+  .banner {
+    background:linear-gradient(90deg,var(--primary-red),var(--teal));
+    color:white;padding:.8rem 1rem;border-radius:10px;font-weight:800;margin-bottom:12px;display:inline-block;
+  }
+
+  /* donation grid cards */
+  .donation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+  .donation-card{background:linear-gradient(180deg,#fff,#fff);padding:12px;border-radius:12px;box-shadow:var(--shadow);border-left:8px solid var(--primary-red)}
+  .donation-card h4{margin-bottom:.45rem}
+  .checklist{list-style:none;padding-left:0;margin:0}
+  .checklist li{padding:.45rem 0;border-bottom:1px dashed #eee;color:var(--muted);display:flex;gap:.6rem;align-items:flex-start}
+  .dot{width:11px;height:11px;border-radius:999px;margin-top:6px}
+  .dot.must{background:var(--primary-red)}
+  .dot.recom{background:var(--teal)}
+  .dot.note{background:var(--gold)}
+
+  .must-pill{display:inline-block;padding:.45rem .7rem;border-radius:999px;background:linear-gradient(90deg,var(--primary-red),var(--teal));color:white;font-weight:800;margin-top:.6rem}
+
+  .guidelines-print{margin-top:12px;padding:12px;border-radius:8px;background:#fff;box-shadow:var(--shadow)}
+
+  /* forms */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form-row{display:flex;flex-direction:column;gap:.45rem;margin-bottom:.6rem}
+  input[type="text"],input[type="email"],input[type="tel"],textarea,select{padding:.7rem;border-radius:8px;border:1px solid #e6e6e6;font-size:1rem}
+
+  /* small admin area */
+  .admin-panel{background:linear-gradient(90deg,#f7f8fa,#fff);padding:10px;border-radius:8px;border:1px dashed #eee}
+  .mini-btn{padding:.45rem .6rem;border-radius:8px;border:none;background:var(--teal);color:white;cursor:pointer;font-weight:700}
+
+  /* toast */
+  .toast{position:fixed;right:18px;bottom:18px;background:var(--green);color:white;padding:.8rem 1rem;border-radius:10px;box-shadow:0 8px 24px rgba(27,60,52,0.12);opacity:0;transform:translateY(10px);transition:all .28s}
+  .toast.show{opacity:1;transform:translateY(0)}
+
+  footer{padding:2rem 1rem;text-align:center;background:linear-gradient(90deg,var(--green),#0f2b28);color:white;border-radius:12px;margin:2rem 0}
+
+  /* responsive */
+  @media (max-width:980px){
+    .info-row{grid-template-columns:repeat(1,1fr)}
+    .grid-3{grid-template-columns:1fr}
+    .guidelines-hero{flex-direction:column}
+    .form-grid{grid-template-columns:1fr}
+    .hero h2{font-size:1.9rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#home" class="brand" onclick="routeTo('#home')">
+      <div class="logo-box">❤️</div>
+      <div style="color:white">
+        <h1>Kyne Charities</h1>
+        <div style="font-size:.75rem;opacity:.95">Connecting Hearts · Sharing Hope</div>
+      </div>
+    </a>
+
+    <nav>
+      <ul>
+        <li><a href="#home" onclick="routeTo('#home')" id="nav-home">Home</a></li>
+        <li><a href="#about" onclick="routeTo('#about')" id="nav-about">About</a></li>
+        <li><a href="#guidelines" onclick="routeTo('#guidelines')" id="nav-guidelines">Guidelines</a></li>
+        <li><a href="#donate" onclick="routeTo('#donate')" id="nav-donate">Get Involved</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <button class="mini-btn" onclick="openAdmin()">Admin</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HOME -->
+  <section id="page-home" data-page>
+    <div class="hero" role="img" aria-label="Children smiling and laughing in a bright setting">
+      <div class="hero-card">
+        <h2>Connecting Hearts, <span style="color:var(--gold)">Sharing Hope</span></h2>
+        <p>Kyne Charities matches generous donors with people and families in need — we accept clothing, household items, non-perishable food, and more. Your donation brings dignity and joy.</p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="#donate" onclick="routeTo('#donate')">Donate Items</a>
+          <a class="btn btn-outline" href="#guidelines" onclick="routeTo('#guidelines')">Donation Guidelines</a>
+        </div>
+
+        <div class="info-row" style="margin-top:1.2rem">
+          <div class="stat"><strong id="count-donors">0</strong><span>Donations saved</span></div>
+          <div class="stat"><strong id="count-requests">0</strong><span>Requests saved</span></div>
+          <div class="stat"><strong id="count-since">Since 2024</strong><span>Community work</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.25rem" class="grid-3">
+      <div class="card">
+        <h3>Our Mission</h3>
+        <p class="muted">To reduce waste and support people facing hardship by connecting usable items with families who need them most.</p>
+      </div>
+
+      <div class="card">
+        <h3>How It Works</h3>
+        <ol class="muted" style="padding-left:1rem">
+          <li>Complete a donor form — describe items and pickup/drop-off preference.</li>
+          <li>We match items to requests through partner organizations.</li>
+          <li>Items are delivered with dignity and care.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>Get Involved</h3>
+        <p class="muted">Volunteer, partner, or donate. Small acts of generosity create lasting change.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & CONTACT (Option 2) -->
+  <section id="page-about" data-page hidden>
+    <div class="card">
+      <h2>About Kyne Charities</h2>
+      <p class="muted" style="margin-top:.6rem">
+        Kyne Charities is a community-led initiative that connects donors and recipients in a dignified way. We partner with local organisations to ensure items go to families who will benefit most. We value transparency, respect, and safety.
+      </p>
+
+      <div style="margin-top:1rem" class="form-grid">
+        <div class="card">
+          <h3>Contact Us</h3>
+          <form id="contactForm">
+            <div class="form-row"><label>Name</label><input name="name" type="text" required></div>
+            <div class="form-row"><label>Email</label><input name="email" type="email" required></div>
+            <div class="form-row"><label>Message</label><textarea name="message" rows="4" required></textarea></div>
+            <div><button class="btn btn-primary" type="submit">Send Message</button></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Why Donate?</h3>
+          <p class="muted">Items you no longer need — clothes, small appliances, food — can restore dignity and help families rebuild. We focus on redistributing usable items fairly and responsibly.</p>
+          <div style="margin-top:1rem">
+            <strong>Drop-off:</strong> Community centre (check local partners)<br>
+            <strong>Pickup:</strong> Select 'Please arrange pickup' in the donation form
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDELINES (poster-style layout but built using HTML/CSS: no poster image) -->
+  <section id="page-guidelines" data-page hidden>
+    <h2>Donation Guidelines</h2>
+
+    <div class="card">
+      <div class="guidelines-hero">
+        <div class="guidelines-left">
+          <div class="banner">We accept the following — NEW or PRELOVED</div>
+
+          <div style="margin-top:10px">
+            <p class="muted">Below are the guidance and strict "must" rules we use when accepting donations. This page mirrors a friendly poster-style layout: clear categories, must-items, and practical tips so donations can be safely and quickly distributed.</p>
+          </div>
+
+          <div class="donation-grid">
+            <!-- Toys -->
+            <div class="donation-card">
+              <h4>🧸 Toys & Collectibles</h4>
+              <ul class="checklist">
+                <li><span class="dot must"></span><strong>Must:</strong> Clean and complete (no broken parts).</li>
+                <li><span class="dot must"></span><strong>Must:</strong> Batteries included if required and working.</li>
+                <li><span class="dot recom"></span>Remove small choking hazards for young children.</li>
+              </ul>
+            </div>
+
+            <!-- Clothing -->
+            <div class="donation-card">
+              <h4>👕 Clothing, Footwear & Fashion</h4>
+              <ul class="checklist">
+                <li><span class="dot must"></span><strong>Must:</strong> Clean, free of stains and odour; no undergarments.</li>
+                <li><span class="dot recom"></span>Fasten buttons and tie pairs (e.g., shoes) together.</li>
+                <li><span class="dot note"></span>Label sizes if available.</li>
+              </ul>
+            </div>
+
+            <!-- Electronics -->
+            <div class="donation-card">
+              <h4>📱 Electronics & Small Appliances</h4>
+              <ul class="checklist">
+                <li><span class="dot must"></span><strong>Must:</strong> In working condition with chargers/cables.</li>
+                <li><span class="dot must"></span><strong>Must:</strong> Factory reset and personal data removed.</li>
+                <li><span class="dot recom"></span>Include short note about faults or accessories.</li>
+              </ul>
+            </div>
+
+            <!-- Food -->
+            <div class="donation-card">
+              <h4>🥫 Non-Perishable Food</h4>
+              <ul class="checklist">
+                <li><span class="dot must"></span><strong>Must:</strong> Unopened packages only.</li>
+                <li><span class="dot must"></span><strong>Must:</strong> Minimum 3 months before expiry.</li>
+                <li><span class="dot recom"></span>Original packaging and visible expiry date.</li>
+              </ul>
+            </div>
+
+            <!-- Cosmetics -->
+            <div class="donation-card">
+              <h4>💄 Cosmetics & Toiletries</h4>
+              <ul class="checklist">
+                <li><span class="dot must"></span><strong>Must:</strong> Unopened and labelled; >3 months shelf life preferred.</li>
+                <li><span class="dot recom"></span>No used/open testers or partially used items.</li>
+              </ul>
+            </div>
+
+            <!-- Household Items -->
+            <div class="donation-card">
+              <h4>🏡 Household Items</h4>
+              <ul class="checklist">
+                <li><span class="dot must"></span><strong>Must:</strong> Clean, functional (kitchenware, linens).</li>
+                <li><span class="dot must"></span><strong>Must:</strong> Include cables, manuals or replacement parts if necessary.</li>
+                <li><span class="dot recom"></span>Label heavy or fragile items clearly.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="guidelines-print" style="margin-top:12px">
+            <h4>Before you donate — Quick "Must" checklist</h4>
+            <ol style="line-height:1.6;color:var(--muted);margin-top:.5rem">
+              <li><strong>Food & Cosmetics:</strong> Unopened and at least 3 months before expiry.</li>
+              <li><strong>Clothing:</strong> Clean, no undergarments, no heavy rips or stains.</li>
+              <li><strong>Toys:</strong> Complete and safe — no broken parts.</li>
+              <li><strong>Electronics:</strong> Working; reset and include chargers.</li>
+              <li><strong>Household:</strong> Clean and functional; label fragile items.</li>
+            </ol>
+
+            <div style="display:flex;gap:.6rem;margin-top:.8rem">
+              <button class="mini-btn" onclick="printGuidelines()">Print Guidelines</button>
+              <button class="mini-btn" style="background:var(--primary-red)" onclick="copyChecklist()">Copy Checklist</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- right column: short notes / drop-off box style like poster's drop-off panel -->
+        <aside class="guidelines-right card" aria-hidden="false">
+          <div style="display:flex;flex-direction:column;gap:.6rem">
+            <div style="font-weight:900;color:var(--green)">Drop-off / Contact</div>
+            <div class="muted">Community Drop-off Centre (check availability with admin)</div>
+            <div style="margin-top:.4rem">
+              <strong>Hours</strong>
+              <div class="muted" style="font-size:.95rem">Mon–Fri 9am–6pm · Sat 10am–4pm · Sun Closed</div>
+            </div>
+
+            <div style="margin-top:.6rem">
+              <strong>Quick rules</strong>
+              <ul style="margin-top:.4rem;color:var(--muted);padding-left:1rem">
+                <li>No large items or illegal dumping</li>
+                <li>Please pack items neatly on racks</li>
+                <li>Label fragile/heavy items</li>
+              </ul>
+            </div>
+
+            <div style="margin-top:6px">
+              <strong>Questions?</strong>
+              <div class="muted">Email: <a href="mailto:info@kynecharities.org">info@kynecharities.org</a></div>
+            </div>
+
+            <div style="margin-top:8px">
+              <button class="mini-btn" onclick="routeTo('#donate')">I want to donate</button>
+              <button class="mini-btn" style="background:var(--gold);color:var(--green)" onclick="routeTo('#donate')">Submit a request</button>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DONATE / GET INVOLVED -->
+  <section id="page-donate" data-page hidden>
+    <h2>Get Involved — Donate or Request Help</h2>
+
+    <div class="card">
+      <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;justify-content:space-between">
+        <div style="font-weight:800;color:var(--green)">Make a donation or submit a request</div>
+        <div style="display:flex;gap:.6rem">
+          <button class="mini-btn" onclick="showSaved('donors')">View Donations</button>
+          <button class="mini-btn" style="background:var(--primary-red)" onclick="showSaved('recipients')">View Requests</button>
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-top:1rem">
+        <!-- DONOR -->
+        <form id="donorForm" class="card" style="border-left:6px solid var(--teal);padding:12px">
+          <h3 style="margin-bottom:.4rem">I Want to Donate</h3>
+          <div class="form-row"><label>Full name *</label><input name="name" type="text" required></div>
+          <div class="form-row"><label>Email *</label><input name="email" type="email" required></div>
+          <div class="form-row"><label>Phone</label><input name="phone" type="tel"></div>
+          <div class="form-row"><label>Category *</label>
+            <select name="category" required>
+              <option value="">Select a category</option>
+              <option>Household Items</option>
+              <option>Clothing & Fashion</option>
+              <option>Electronics & Appliances</option>
+              <option>Food & Cosmetics</option>
+              <option>Toys & Collectibles</option>
+            </select>
+          </div>
+          <div class="form-row"><label>Item description *</label><textarea name="description" rows="4" required placeholder="Describe condition, quantity, pickup/drop-off..."></textarea></div>
+          <div style="display:flex;gap:.6rem;align-items:center">
+            <label style="margin-right:.6rem">Pickup option</label>
+            <select name="pickup"><option>I can drop off</option><option>Please arrange pickup</option><option>Either</option></select>
+          </div>
+          <div style="margin-top:.6rem"><button class="btn btn-primary" type="submit">Save Donation</button></div>
+        </form>
+
+        <!-- RECIPIENT -->
+        <form id="recipientForm" class="card" style="border-left:6px solid var(--gold);padding:12px">
+          <h3 style="margin-bottom:.4rem">I Need Help</h3>
+          <div class="form-row"><label>Full name *</label><input name="name" type="text" required></div>
+          <div class="form-row"><label>Email *</label><input name="email" type="email" required></div>
+          <div class="form-row"><label>Phone</label><input name="phone" type="tel"></div>
+          <div class="form-row"><label>What do you need? *</label>
+            <select name="needCategory" required>
+              <option value="">Select a category</option>
+              <option>Household Items</option>
+              <option>Clothing & Fashion</option>
+              <option>Electronics & Appliances</option>
+              <option>Food & Cosmetics</option>
+              <option>Multiple Categories</option>
+            </select>
+          </div>
+          <div class="form-row"><label>Tell us more *</label><textarea name="details" rows="4" required placeholder="Describe what items would help and why..."></textarea></div>
+          <div style="margin-top:.6rem"><button class="btn" type="submit" style="background:var(--teal);color:white">Submit Request</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Admin modal -->
+<div id="adminModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1500;align-items:center;justify-content:center">
+  <div style="max-width:960px;width:95%;background:#fff;padding:1rem;border-radius:10px;overflow:auto;max-height:80vh;box-shadow:0 30px 60px rgba(0,0,0,0.25)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 id="adminTitle">Saved Entries</h3>
+      <div style="display:flex;gap:.6rem">
+        <button class="mini-btn" onclick="downloadJSON()">Download JSON</button>
+        <button class="mini-btn" style="background:#999" onclick="closeAdmin()">Close</button>
+      </div>
+    </div>
+    <div id="adminContent" style="margin-top:.8rem"></div>
+  </div>
+</div>
+
+<!-- toast -->
+<div id="toast" class="toast" role="status" aria-live="polite">Saved</div>
+
+<footer>
+  <div style="max-width:1100px;margin:auto">
+    <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center">
+      <div>
+        <strong>Kyne Charities</strong><div style="opacity:.9">Connecting Hearts, Sharing Hope</div>
+      </div>
+      <div style="opacity:.9">© 2024 Kyne Charities · Built with care</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /***********************
+   * Simple Router (hash)
+   ***********************/
+  const pages = {
+    '#home': 'page-home',
+    '#about': 'page-about',
+    '#guidelines': 'page-guidelines',
+    '#donate': 'page-donate'
+  };
+
+  function showPage(hash){
+    const pageId = pages[hash] || 'page-home';
+    document.querySelectorAll('[data-page]').forEach(el => el.hidden = true);
+    const el = document.getElementById(pageId);
+    if (el) el.hidden = false;
+    // update nav active
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(a=>{
+      if (a.getAttribute('href') === hash) a.classList.add('active');
+    });
+  }
+
+  function routeTo(hash){
+    location.hash = hash;
+  }
+
+  window.addEventListener('hashchange', ()=> showPage(location.hash || '#home'));
+  window.addEventListener('load', ()=> {
+    if(!location.hash) location.hash = '#home';
+    showPage(location.hash || '#home');
+    updateCounts();
+  });
+
+  /*************************
+   * LocalStorage handling
+   *************************/
+  function getLS(k){try{return JSON.parse(localStorage.getItem(k))||[];}catch(e){return []}}
+  function setLS(k,v){localStorage.setItem(k,JSON.stringify(v))}
+
+  // donor form
+  const donorForm = document.getElementById('donorForm');
+  if(donorForm){
+    donorForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(this));
+      data.timestamp = new Date().toISOString();
+      const list = getLS('kyne_donors');
+      list.push(data); setLS('kyne_donors', list);
+      showToast('Thank you — donation saved locally.');
+      this.reset(); updateCounts();
+    });
+  }
+
+  // recipient form
+  const recipientForm = document.getElementById('recipientForm');
+  if(recipientForm){
+    recipientForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(this));
+      data.timestamp = new Date().toISOString();
+      const list = getLS('kyne_recipients');
+      list.push(data); setLS('kyne_recipients', list);
+      showToast('Request saved. We will be in touch.');
+      this.reset(); updateCounts();
+    });
+  }
+
+  // contact form (about page)
+  const contactForm = document.getElementById('contactForm');
+  if(contactForm){
+    contactForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(this));
+      data.timestamp = new Date().toISOString();
+      const list = getLS('kyne_contacts');
+      list.push(data); setLS('kyne_contacts', list);
+      showToast('Message saved locally. Thank you!');
+      this.reset();
+    });
+  }
+
+  function updateCounts(){
+    const donors = getLS('kyne_donors').length;
+    const recipients = getLS('kyne_recipients').length;
+    document.getElementById('count-donors').textContent = donors;
+    document.getElementById('count-requests').textContent = recipients;
+  }
+
+  /*********************
+   * Admin modal
+   *********************/
+  function openAdmin(){
+    document.getElementById('adminModal').style.display = 'flex';
+    loadAdminContent();
+  }
+  function closeAdmin(){
+    document.getElementById('adminModal').style.display = 'none';
+  }
+
+  function loadAdminContent(){
+    const donors = getLS('kyne_donors');
+    const recipients = getLS('kyne_recipients');
+    const contacts = getLS('kyne_contacts');
+    const content = document.getElementById('adminContent');
+    content.innerHTML = '';
+    const dBox = document.createElement('div');
+    dBox.innerHTML = `<h4>Donations (${donors.length})</h4>`;
+    donors.slice().reverse().forEach((d)=>{
+      const node = document.createElement('div');
+      node.style.padding='8px';node.style.borderBottom='1px solid #f0f0f0';
+      node.innerHTML = `<strong>${escapeHtml(d.name||'—')}</strong> — <small>${escapeHtml(d.category||'—')}</small><br/><span style="color:#666">${escapeHtml(d.description||'')}</span><div style="font-size:.8rem;color:#999">${d.timestamp||''}</div>`;
+      dBox.appendChild(node);
+    });
+    content.appendChild(dBox);
+
+    const rBox = document.createElement('div');
+    rBox.style.marginTop = '12px';
+    rBox.innerHTML = `<h4>Requests (${recipients.length})</h4>`;
+    recipients.slice().reverse().forEach((r)=>{
+      const node = document.createElement('div');
+      node.style.padding='8px';node.style.borderBottom='1px solid #f0f0f0';
+      node.innerHTML = `<strong>${escapeHtml(r.name||'—')}</strong> — <small>${escapeHtml(r.needCategory||'—')}</small><br/><span style="color:#666">${escapeHtml(r.details||'')}</span><div style="font-size:.8rem;color:#999">${r.timestamp||''}</div>`;
+      rBox.appendChild(node);
+    });
+    content.appendChild(rBox);
+
+    const cBox = document.createElement('div');
+    cBox.style.marginTop = '12px';
+    cBox.innerHTML = `<h4>Contacts (${contacts.length})</h4>`;
+    contacts.slice().reverse().forEach((c)=>{
+      const node = document.createElement('div');
+      node.style.padding='8px';node.style.borderBottom='1px solid #f0f0f0';
+      node.innerHTML = `<strong>${escapeHtml(c.name||'—')}</strong> — <small>${escapeHtml(c.email||'—')}</small><br/><span style="color:#666">${escapeHtml(c.message||'')}</span><div style="font-size:.8rem;color:#999">${c.timestamp||''}</div>`;
+      cBox.appendChild(node);
+    });
+    content.appendChild(cBox);
+
+    const actions = document.createElement('div');
+    actions.style.marginTop='10px';
+    actions.innerHTML = `
+      <div style="display:flex;gap:.5rem;margin-top:.5rem">
+        <button class="mini-btn" onclick="clearAll('kyne_donors')">Clear donations</button>
+        <button class="mini-btn" style="background:var(--primary-red)" onclick="clearAll('kyne_recipients')">Clear requests</button>
+        <button class="mini-btn" style="background:#555" onclick="clearAll('kyne_contacts')">Clear contacts</button>
+      </div>`;
+    content.appendChild(actions);
+  }
+
+  function showSaved(kind){
+    const title = kind === 'donors' ? 'Donations' : 'Requests';
+    document.getElementById('adminTitle').textContent = title;
+    document.getElementById('adminContent').innerHTML = '';
+    const k = kind === 'donors' ? 'kyne_donors' : 'kyne_recipients';
+    const list = getLS(k);
+    if(list.length === 0) document.getElementById('adminContent').innerHTML = '<p style="color:#666">No saved entries yet.</p>';
+    else {
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = list.slice().reverse().map(it => {
+        const pretty = Object.entries(it).filter(([a]) => a!=='timestamp').map(([k,v]) => `<strong>${escapeHtml(k)}</strong>: ${escapeHtml(String(v))}`).join('<br>');
+        return `<div style="padding:.6rem;border-bottom:1px solid #f4f4f4">${pretty}<div style="color:#999;font-size:.8rem;margin-top:.35rem">${it.timestamp||''}</div></div>`;
+      }).join('');
+      document.getElementById('adminContent').appendChild(wrapper);
+    }
+    document.getElementById('adminModal').style.display = 'flex';
+  }
+
+  function clearAll(k){
+    if(!confirm('Are you sure? This will remove all saved items for this list.')) return;
+    localStorage.removeItem(k);
+    loadAdminContent();
+    updateCounts();
+  }
+
+  function downloadJSON(){
+    const donors = getLS('kyne_donors'), recipients = getLS('kyne_recipients'), contacts = getLS('kyne_contacts');
+    const blob = new Blob([JSON.stringify({donors,recipients,contacts},null,2)],{type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'kyne_submissions.json'; document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  /*********************
+   * Utilities
+   *********************/
+  function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+
+  // toast
+  function showToast(text){
+    const t = document.getElementById('toast'); t.textContent = text; t.classList.add('show');
+    setTimeout(()=> t.classList.remove('show'), 2400);
+  }
+
+  // print guidelines
+  function printGuidelines(){
+    window.print();
+  }
+
+  // copy checklist
+  function copyChecklist(){
+    const checklist = [
+      "Food & Cosmetics: Unopened, >3 months before expiry",
+      "Clothing: Clean, no undergarments, no heavy rips",
+      "Toys: Clean, complete — no broken parts",
+      "Electronics: Working, reset & data wiped, include chargers",
+      "Household Items: Clean and functional; label fragile/heavy"
+    ].join('\\n- ');
+    navigator.clipboard?.writeText('- ' + checklist).then(()=> showToast('Checklist copied to clipboard.'));
+  }
+
+  // small navclick highlighting
+  document.querySelectorAll('header nav a').forEach(a=> a.addEventListener('click', ()=> {
+    document.querySelectorAll('header nav a').forEach(x=> x.classList.remove('active'));
+    a.classList.add('active');
+  }));
+
+  // attach anchor nav links to hash routing
+  (function attachNavLinks(){
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const h = a.getAttribute('href');
+        location.hash = h;
+      });
+    });
+  })();
+</script>
+</body>
+</html>
